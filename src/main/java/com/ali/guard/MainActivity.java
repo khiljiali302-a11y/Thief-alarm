@@ -89,14 +89,16 @@ public class MainActivity extends Activity {
         handler.postDelayed(() -> count(n - 1), 1000);
     }
 
-    private void paint(boolean on) {
-        GradientDrawable g = new GradientDrawable();
-        g.setShape(GradientDrawable.OVAL);
-        g.setColor(on ? Color.rgb(22, 163, 74) : Color.rgb(124, 58, 237));
-        g.setStroke(12, Color.WHITE);
-        circle.setBackground(g);
+        private void paint(boolean on) {
+        circle.setBackground(on
+                ? Design.button(Color.rgb(74, 222, 128), Color.rgb(21, 101, 52),
+                        Color.rgb(210, 255, 225))
+                : Design.button(Color.rgb(190, 90, 235), Color.rgb(75, 45, 160),
+                        Color.rgb(235, 210, 255)));
+        circle.setTypeface(null, android.graphics.Typeface.BOLD);
+        circle.setShadowLayer(8, 0, 5, Color.argb(120, 0, 0, 0));
         circle.setText(on ? "STOP" : "START");
-    }
+        }
 
     @SuppressWarnings("deprecation")
     private boolean isRunning() {
