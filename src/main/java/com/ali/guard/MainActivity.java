@@ -39,7 +39,7 @@ public class MainActivity extends Activity {
         int chosen = getSharedPreferences("style", 0).getInt("bg", 1);
 
         FrameLayout page = new FrameLayout(this);
-        page.setBackgroundColor(colors[chosen]);
+                page.setBackground(Design.background(colors[chosen]));
         getWindow().setStatusBarColor(colors[chosen]);
 
         TextView dots = new TextView(this);
